@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff77aa"/>
+      <stop offset="1" stop-color="#ffb3d1"/>
+    </linearGradient>
+  </defs>
+  <rect rx="20" width="100%" height="100%" fill="url(#g)"/>
+  <text x="50" y="70" font-family="Georgia" font-size="48" fill="#fff" text-anchor="middle">Best Kids</text>
+  <text x="50" y="100" font-family="Arial" font-size="18" fill="#fff" text-anchor="middle">Fashion</text>
+</svg>

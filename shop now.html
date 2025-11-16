@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop Now - Best Kids Fashion</title>
+  <style>
+    /* ---------- Root & Variables ---------- */
+    :root{
+      --bg-1: #5349e7;
+      --bg-2: #9f2578;
+      --bg-3: #a24ddb;
+      --accent: #ff6f61;
+      --muted: #666;
+      --card-bg: #fff;
+      --glass: rgba(255,255,255,0.72);
+      --max-width: 1200px;
+    }
+
+    /* ---------- Global ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; color:#222;
+      background: linear-gradient(120deg,var(--bg-1),var(--bg-2),var(--bg-3));
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    @keyframes gradientMove{ 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+
+    .wrap{width:100%; max-width:var(--max-width); padding:20px}
+
+    /* ---------- Header / Nav ---------- */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(45deg,rgba(214, 17, 17, 0.2),#3182cf55);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+    .brand h1{margin:0;font-size:20px;color:#fff}
+    nav{display:flex;gap:12px}
+    nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;opacity:0.95}
+    nav a:hover{transform:translateY(-2px)}
+
+    /* ---------- Hero ---------- */
+    .hero{background:var(--glass);border-radius:16px;padding:20px;margin-bottom:18px;display:flex;gap:20px;align-items:center;box-shadow:0 8px 30px rgba(13,13,13,0.12)}
+    .hero .left{flex:1}
+    .hero h2{margin:0 0 8px 0;font-size:26px}
+    .hero p{margin:0;color:var(--muted)}
+    .hero .cta{margin-top:14px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff3b2f);color:#fff;font-weight:800;text-decoration:none}
+
+    /* ---------- Product Grid ---------- */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card-bg);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(10,10,10,0.12);display:flex;flex-direction:column}
+    .card .media{height:200px;background:#eee;display:flex;align-items:center;justify-content:center}
+    .card img{width:100%;height:100%;object-fit:cover;display:block}
+    .card .body{padding:12px;flex:1;display:flex;flex-direction:column}
+    .title{font-weight:700;margin:0 0 6px 0}
+    .desc{color:var(--muted);font-size:14px;margin:0 0 10px 0}
+    .price{color:#0b9d3b;font-weight:800;font-size:18px;margin-top:auto}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .actions button{flex:1;padding:8px 10px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .actions .add{background:linear-gradient(90deg,#ffd36e,#ffb74d);}
+    .actions .details{background:#f1f1f1}
+
+    /* ---------- Top ribbon / categories ---------- */
+    .ribbon{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .chip{background:rgba(255,255,255,0.25);padding:8px 12px;border-radius:999px;color:#fff;font-weight:700}
+
+    /* ---------- Footer ---------- */
+    footer{width:100%;margin-top:28px;padding:20px 0;color:#fff}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .contact{color:#fff}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:600px){.grid{grid-template-columns:1fr}.hero{flex-direction:column}.brand h1{font-size:16px}}
+
+    /* ---------- Small helpers ---------- */
+    .price small{color:#999;font-weight:400}
+    .badge{display:inline-block;padding:6px 8px;border-radius:8px;background:#fff;color:#ff4f76;font-weight:800}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">KKF</div>
+        <div>
+          <h1>Premium Kids Fashion — Made With Love</h1>
+          <div style="font-size:12px;color:rgba(255,255,255,0.95)">Bale Robe, Ethiopia • Deliveries nationwide</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="show more.html">Shop Now</a>
+        
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <h2>Shop Now — Beautiful Clothes & Toys for Kids</h2>
+        <p>High-quality items made with care. Fast delivery across Ethiopia. Choose categories, view details, and buy with confidence.</p>
+        <div class="cta">
+          <a class="btn" href="#shop">Browse 10 Featured Items</a>
+        </div>
+      </div>
+      <div style="width:220px;text-align:center">
+        <div class="badge">Top Quality</div>
+        <p style="margin-top:8px;color:rgba(0,0,0,0.6);background:rgba(255,255,255,0.9);padding:8px;border-radius:10px">Kids Fashion Excellence</p>
+      </div>
+    </section>
+
+    <div class="ribbon">
+      <div class="chip">Kids Toys</div>
+      <div class="chip">Kids Clothes</div>
+      <div class="chip">Baby Fashion</div>
+      <div class="chip">Learning Materials</div>
+      <div class="chip">Accessories</div>
+      <div class="chip">Shoes</div>
+    </div>
+
+    <!-- ---------- Products (10 items) ---------- -->
+    <section id="shop" class="grid">
+      <!-- Template card repeated 10 times with unique content -->
+      <article class="card">
+        <div class="media"><img src="images/photo_17_2025-11-16_13-16-25.jpg" alt="Cute Dress"></div>
+        <div class="body">
+          <h3 class="title">Cute Cotton Dress</h3>
+          <p class="desc">Soft cotton dress, perfect for toddlers. Breathable and machine-washable.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 350 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/photo_22_2025-11-16_12-12-41.jpg" alt="Colorful Toy"></div>
+        <div class="body">
+          <h3 class="title">Wooden Learning Toy</h3>
+          <p class="desc">Durable educational toy for early learning — shapes and colors.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 500 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/photo_2_2025-11-16_13-16-25.jpg" alt="Baby Romper"></div>
+        <div class="body">
+          <h3 class="title">Baby Romper</h3>
+          <p class="desc">Soft romper with popper buttons. Gentle on baby skin.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 250 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/photo_36_2025-11-16_13-16-25.jpg" alt="School Pack"></div>
+        <div class="body">
+          <h3 class="title">Kids Backpack</h3>
+          <p class="desc">Lightweight backpack for school with padded straps.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 800 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/k10.jpg" alt="Baby Cap"></div>
+        <div class="body">
+          <h3 class="title">Baby Cap & Socks Set</h3>
+          <p class="desc">Cute set to keep newborns warm and cozy.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 380 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/k19.jpg" alt="Play Mat"></div>
+        <div class="body">
+          <h3 class="title">Play Mat</h3>
+          <p class="desc">Soft and washable play mat for babies and toddlers.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 620 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/photo_12_2025-11-16_13-16-25.jpg" alt="Story Book"></div>
+        <div class="body">
+          <h3 class="title">Kids Story Book</h3>
+          <p class="desc">Colorful illustrated stories to encourage reading habits.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 120 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/photo_36_2025-11-16_12-12-41.jpg" alt="Summer Dress"></div>
+        <div class="body">
+          <h3 class="title">Summer Dress</h3>
+          <p class="desc">Light and breezy for warm days, cute prints.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 390 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/photo_36_2025-11-16_12-12-41.jpg" alt="Shoes"></div>
+        <div class="body">
+          <h3 class="title">Soft Baby Shoes</h3>
+          <p class="desc">Non-slip soles, comfy and adorable design.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 260 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="images/k3.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 780 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_2_2025-11-16_13-16-25.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 480 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_57_2025-11-16_13-16-25.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 980 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_32_2025-11-16_13-16-25.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 580 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_31_2025-11-16_13-16-25.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 780 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_34_2025-11-16_13-16-25.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 680 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_28_2025-11-16_12-12-41.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 480 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_22_2025-11-16_12-12-41.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 380 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_25_2025-11-16_12-12-41.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 980 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/photo_21_2025-11-16_12-12-41.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 480 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+ <article class="card">
+        <div class="media"><img src="images/k9.jpg" alt="Learning Set"></div>
+        <div class="body">
+          <h3 class="title">Learning Set</h3>
+          <p class="desc">Puzzles and cards for early cognitive development.</p>
+          <div class="actions">
+            <button class="add">Add to Cart — 780 Birr</button>
+            <button class="details">Details</button>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <strong>Best Kids Fashion</strong><br>
+          Bale Robe, Ethiopia<br>
+          Phone: +2011551830 • Email: sadiksultan43@gmail.com
+        </div>
+        <div class="contact">Follow us • Instagram · Telegram</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple local Add to Cart simulation (no backend)
+    document.querySelectorAll('.add').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const text = e.target.textContent || e.target.innerText;
+        // Extract price from text (expects '... — 350 Birr')
+        const priceMatch = text.match(/(\d+)\s*Birr/);
+        const price = priceMatch ? parseInt(priceMatch[1],10) : 0;
+        const title = e.target.closest('.card').querySelector('.title').innerText;
+        const item = {title, price, qty:1};
+        let cart = JSON.parse(localStorage.getItem('bk_cart') || '[]');
+        cart.push(item);
+        localStorage.setItem('bk_cart', JSON.stringify(cart));
+        e.target.innerText = 'Added ✓';
+        setTimeout(()=> e.target.innerText = text, 1400);
+        alert(title + ' added to cart — ' + price + ' Birr');
+      });
+    });
+
+    // Details button demo
+    document.querySelectorAll('.details').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const title = btn.closest('.card').querySelector('.title').innerText;
+        alert('Open product details for: ' + title + '\n(You can wire this to a product page)');
+      });
+    });
+  </script>
+</body>
+</html>
